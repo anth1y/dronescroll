@@ -14,7 +14,7 @@ pub fn dronescroll(ctx: TracePointContext) -> u32 {
 }
 
 fn try_dronescroll(ctx: TracePointContext) -> Result<u32, u32> {
-    let filename_ptr = unsafe { ctx.read_at::<*const u8>(16) }.map_err(|e| e as u32);
+    let _filename_ptr = unsafe { ctx.read_at::<*const u8>(16) }.map_err(|e| e as u32)?;
     let pid = (bpf_get_current_pid_tgid() >> 32) as u32;
     let comm = bpf_get_current_comm().map_err(|e| e as u32)?;
     let name = unsafe { core::str::from_utf8_unchecked(&comm) };
